@@ -474,7 +474,7 @@ class GuestCard extends RcCard {
     .subt { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     :host([hide-title]) .head .tt .title { visibility: hidden; }
     .body { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .wifi { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 12px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
+    .wifi { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 10px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     .qr { all: unset; flex: none; cursor: zoom-in; line-height: 0; padding: 6px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
     .qr:focus-visible, .eye:focus-visible, .tile:focus-visible, .mode:focus-visible, .ct:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .qr svg { display: block; width: 96px; height: 96px; }
@@ -493,7 +493,7 @@ class GuestCard extends RcCard {
     .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .tiles.one { grid-template-columns: minmax(0, 1fr); }
     .tile { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 10px; min-width: 0;
-            padding: 10px 12px; border-radius: 12px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
+            padding: 10px 12px; border-radius: 10px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     button.tile { cursor: pointer; }
     button.tile:hover { background: color-mix(in srgb, var(--t) 8%, var(--secondary-background-color, transparent)); }
     .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--t);
@@ -507,7 +507,7 @@ class GuestCard extends RcCard {
     .dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--t); }
     .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .cols.one { grid-template-columns: minmax(0, 1fr); }
-    .box { border: 1px solid var(--divider-color, rgba(127,127,127,.2)); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+    .box { border: 1px solid var(--divider-color, rgba(127,127,127,.2)); border-radius: 10px; padding: 10px 12px; min-width: 0; }
     .bh { font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--secondary-text-color); margin-bottom: 6px; }
     .ev { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; font-size: 13px; line-height: 1.6; color: var(--primary-text-color); }
     .ev span { overflow-wrap: anywhere; }
@@ -519,10 +519,12 @@ class GuestCard extends RcCard {
     .ct.sos ha-icon, .ct.sos b { color: var(--rc-alert); }
     .ct:hover b { text-decoration: underline; }
     .actions { display: flex; justify-content: flex-end; }
-    .mode { all: unset; cursor: pointer; box-sizing: border-box; min-height: 36px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-            color: var(--primary-text-color); box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.3)); }
-    .mode.start { color: color-mix(in srgb, ${GS_COLORS.active} 70%, var(--primary-text-color, #212121)); box-shadow: inset 0 0 0 1px color-mix(in srgb, ${GS_COLORS.active} 45%, transparent); }
-    .mode:hover { background: color-mix(in srgb, var(--rc-idle) 12%, transparent); }
+    /* No filled button (ha-* charter): an outline on a see-through face, the action that starts guest mode outlined in
+       its colour; 1 px of padding less than before the outline, so the button keeps its size. */
+    .mode { all: unset; cursor: pointer; box-sizing: border-box; min-height: 36px; padding: 6px 13px; border-radius: 18px; font-size: 13px; font-weight: 500;
+            background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }
+    .mode.start { border-color: color-mix(in srgb, ${GS_COLORS.active} 60%, transparent); color: color-mix(in srgb, ${GS_COLORS.active} 40%, var(--primary-text-color, #212121)); }
+    .mode:hover { background: color-mix(in srgb, ${GS_COLORS.active} 8%, transparent); border-color: color-mix(in srgb, ${GS_COLORS.active} 40%, transparent); }
     ha-card.dk .st { color: color-mix(in srgb, var(--t) 55%, #fff); }
     ha-card.dk .scan { color: color-mix(in srgb, var(--c) 55%, #fff); }
     /* The full screen QR code: centred on the screen, on a dark backdrop; a click (or Escape) closes it. */

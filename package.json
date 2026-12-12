@@ -1,6 +1,6 @@
 {
   "name": "ha-guest-card",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A Lovelace card for Home Assistant guests and babysitters: the guest Wi-Fi QR code, the door code, the lock and the alarm, the evening and who to call.",
   "repository": {
     "type": "git",
