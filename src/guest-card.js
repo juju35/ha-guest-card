@@ -591,6 +591,9 @@ class GuestCard extends RcCard {
     @container (max-width: 300px) { ha-card.bn > .banner .room { display: none; } ha-card.bn > .banner .head { padding-right: 34px; } }
     .banner .net { all: unset; display: block; min-width: 0; color: var(--bs); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
     .banner .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
+    /* The mini card's Wi-Fi line under the classic header (illustration: false), written like its subtitle. */
+    .head .net { all: unset; display: block; min-width: 0; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
+    .head .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
   `;
 }
 
@@ -645,6 +648,8 @@ class GuestMiniCard extends rcMini(GuestCard, "guest-mini-card") {
       : this._config.show_subtitle === false
         ? ""
         : `<div class="subt">${rcEsc(this._subText(m))}</div>`;
+    // `illustration: false`: the full card's classic header, on the card's own padding.
+    if (this._config.illustration === false) return this._paint(m, this._classic(m, line), "");
     const scene = gsScene({ night, on: m.on, animate: this._animate(), mini: true });
     this._paint(m, this._banner(m, line, scene), " bn");
   }
