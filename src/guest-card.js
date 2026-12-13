@@ -592,8 +592,8 @@ class GuestCard extends RcCard {
     .banner .net { all: unset; display: block; min-width: 0; color: var(--bs); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
     .banner .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
     /* The mini card's Wi-Fi line under the classic header (illustration: false), written like its subtitle. */
-    .head .net { all: unset; display: block; min-width: 0; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
-    .head .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
+    ha-card:not(.bn) .head .net { all: unset; display: block; min-width: 0; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
+    ha-card:not(.bn) .head .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
   `;
 }
 
