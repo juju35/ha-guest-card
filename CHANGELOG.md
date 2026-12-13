@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 - 2026-12-13
+
+### Fixes
+- Mini card: `illustration: false` now applies to the collapsed view too. Only the expanded view honoured it: the collapsed card kept the illustrated header. It now shows the full card's classic header — the badge, the title, the status pill and the Wi-Fi line that opens the QR code — and the zoom button works as before.
+
 ## 1.0.2 - 2026-12-12
 
 ### Fixes

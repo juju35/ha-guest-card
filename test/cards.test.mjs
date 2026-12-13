@@ -178,6 +178,21 @@ test("mini card: the state and the network on two lines, a zoom to the full card
   assert.equal(card._zoomed, false, "left: back to the compact view");
 });
 
+test("mini card: illustration false is the classic header folded and zoomed, true or omitted keeps the banner", async () => {
+  for (const extra of [{}, { illustration: true }]) assert.match((await make("guest-mini-card", { ...FULL, ...extra })).shadowRoot.innerHTML, /class="banner/);
+  const card = await make("guest-mini-card", { ...FULL, illustration: false });
+  const html = card.shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /class="banner/, "no banner folded");
+  assert.match(html, /<ha-card class="st-active">/);
+  assert.match(html, /<span class="pill" title="Active">/);
+  assert.match(html, /<button class="subt net qr"[^>]*>Wi-Fi · Guests<\/button>/, "the QR code still opens from the line");
+  card._zoomed = true;
+  card._sig = null;
+  card._render();
+  assert.doesNotMatch(card.shadowRoot.innerHTML, /class="banner/, "no banner zoomed");
+  assert.match(card.shadowRoot.innerHTML, /class="tiles/);
+});
+
 test("translations: every language has every English key", () => {
   for (const table of [gs.GS_I18N, gs.RC_I18N]) {
     const en = Object.keys(table.en);
