@@ -42,7 +42,7 @@ A Lovelace card for **guests and babysitters**: the guest Wi-Fi as a QR code to 
 - **Tonight**: the evening's plan — a list written in the card, and a calendar's events from now to the end of the evening
 - **Contacts**: names and numbers as phone links, and the emergency number (112 by default)
 - **Guest mode**: an `input_boolean` (or a switch) turns it on and off, with an optional end time — a time or a date / time entity; the status turns amber in its last 30 minutes, and the card's button ends or starts it
-- **Illustrated header**: a house whose door opens with guest mode, a porch light that breathes and bushes that sway; by night (the dark theme) stars come out and the windows are lit
+- **Illustrated header**: a porch whose door opens with guest mode, a lantern that breathes, a suitcase that has arrived and plants that sway; off, the door is closed and the lantern out; by night (the dark theme) stars come out and the windows are lit
 - **Mini card**: the title and the state, then the network — a tap shows its QR code full screen; its zoom button opens the full card in place
 - Visual editor for both cards, light and dark themes, 22 languages, no external dependency (the QR code is drawn by the card)
 
@@ -160,7 +160,7 @@ password: welcome-home
 | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-revealed.png" alt="Password shown" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-wifi.png" alt="The Wi-Fi alone" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-narrow.png" alt="Narrow" width="300"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-revealed-dark.png" alt="Password shown, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-wifi-dark.png" alt="The Wi-Fi alone, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-guest-card/main/screenshots/gs-narrow-dark.png" alt="Narrow, dark" width="300"> |
 
-**Welcome animation**: guest mode on, the door is open, the porch light breathes and the bushes sway; by night the stars twinkle (still with `animations: false`, or when the system asks for reduced motion).
+**Welcome animation**: guest mode on, the door is open, the lantern breathes and the plants sway; by night the stars twinkle (still with `animations: false`, or when the system asks for reduced motion).
 
 | Light | Dark |
 |---|---|

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a porch, day and night: a green door under its gable, a lantern, flower boxes, a string of lights and a tree.
+- With guest mode on, the door opens on a lit hall and a suitcase has arrived; off, the door is closed and the lantern out. The mini card shows the same house.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.0.3 - 2026-12-13
 
 ### Fixes
