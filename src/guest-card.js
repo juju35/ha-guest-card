@@ -21,47 +21,96 @@ const GS_LOCK_TONES = { locked: "ok", unlocked: "info", open: "info", opening: "
 const GS_ALARM_TONES = { disarmed: "idle", pending: "warn", arming: "warn", triggered: "alert" };
 
 // ── Banner ───────────────────────────────────────────────────────────────────
-// The illustrated header's scene: 200 × 80, drawn to the banner's right edge. A house front: guest mode on, its door is
-// open on a warm hall, the porch light breathes and the bushes sway; off, the door is closed. By night (the dark theme),
-// the sky darkens, stars come out and the windows are lit. `mini`: the door alone, at the right.
-const gsScene = ({ night, on, animate, mini }) => {
-  const wall = night ? "#2a3833" : "#ffffff";
-  const edge = night ? "#3a4c45" : "#c9e3d4";
-  const leaf = night ? "#237a52" : "#2e9e6a";
-  const bush = night ? "#2f6b4e" : "#7cc39a";
-  const lit = night ? "#ffd77a" : "#d6ecf5";
-  const sway = (cx, delay) =>
-    animate && on ? `<animateTransform attributeName="transform" type="rotate" values="-3 ${cx} 80;3 ${cx} 80;-3 ${cx} 80" dur="${GS_LOOP}s" begin="${delay}s" repeatCount="indefinite"/>` : "";
-  const win = (x) =>
-    `<rect x="${x}" y="24" width="22" height="20" rx="2" fill="${lit}" stroke="${edge}" stroke-width="2"/><path d="M${x + 11} 24v20M${x} 34h22" stroke="${edge}" stroke-width="1.5"/>`;
-  const door = on
-    ? `<rect x="107" y="33" width="26" height="47" fill="${night ? "#ffcf6b" : "#ffe3a3"}"/><path d="M107 33 L116 36 L116 77 L107 80 Z" fill="${leaf}"/><circle cx="114" cy="58" r="1.6" fill="#fff"/>`
-    : `<rect x="107" y="33" width="26" height="47" fill="${leaf}"/><circle cx="128" cy="58" r="1.8" fill="#fff"/><rect x="112" y="38" width="16" height="10" rx="1.5" fill="none" stroke="rgba(255,255,255,.35)"/>`;
-  const glow = on
-    ? `<circle cx="146" cy="40" r="11" fill="#ffd25e" opacity=".35">${animate ? `<animate attributeName="opacity" values=".18;.5;.18" dur="${GS_LOOP}s" repeatCount="indefinite"/>` : ""}</circle>`
+// The illustrated header's scene: 230 × 80 (x 200 to 430), drawn from the banner's right edge and fading in after the
+// text. A porch: guest mode on, its door is open on a warm hall, the lantern breathes, a suitcase has arrived and the
+// plants sway; off, the door is closed, the lantern out and the suitcase gone. By night (the dark theme), stars come out
+// and the windows are lit. No ids, so that two cards on a page never share one.
+const gsScene = ({ night, on, animate }) => {
+  const k = (day, dark) => (night ? dark : day);
+  const sway = (x, delay) =>
+    animate && on ? `<animateTransform attributeName="transform" type="rotate" values="-2.5 ${x} 80;2.5 ${x} 80;-2.5 ${x} 80" dur="${GS_LOOP}s" begin="${delay}s" repeatCount="indefinite"/>` : "";
+  const stars = night
+    ? [
+        [212, 10],
+        [224, 30],
+        [238, 14],
+        [252, 34],
+      ]
+        .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1" fill="#fff" opacity=".8">${animate ? `<animate attributeName="opacity" values=".3;.9;.3" dur="${GS_LOOP}s" begin="${(i * GS_LOOP) / 4}s" repeatCount="indefinite"/>` : ""}</circle>`)
+        .join("")
     : "";
-  const stars =
-    night && !mini
-      ? [
-          [12, 12],
-          [30, 24],
-          [20, 44],
-          [44, 10],
-        ]
-          .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#fff" opacity=".8">${animate ? `<animate attributeName="opacity" values=".3;.9;.3" dur="${GS_LOOP}s" begin="${(i * GS_LOOP) / 4}s" repeatCount="indefinite"/>` : ""}</circle>`)
-          .join("")
-      : "";
-  const cloud = !night && !mini ? `<g fill="#fff" opacity=".9"><ellipse cx="24" cy="20" rx="14" ry="6"/><ellipse cx="32" cy="16" rx="9" ry="6"/></g>` : "";
-  const front = `<rect x="54" y="6" width="136" height="6" rx="2" fill="${night ? "#2f453d" : "#9cc9b0"}"/>
-    <rect x="58" y="12" width="128" height="68" fill="${wall}" stroke="${edge}" stroke-width="1.5"/>
-    ${mini ? "" : `${win(68)}${win(156)}`}
-    <rect x="104" y="30" width="32" height="50" rx="2" fill="${edge}"/>${door}
-    <rect x="144" y="34" width="4" height="3" fill="${edge}"/>${glow}<circle cx="146" cy="40" r="3" fill="${on || night ? "#ffd25e" : "#e8e3cf"}"/>
-    <path d="M100 80 L105 76 H135 L140 80 Z" fill="${night ? "#8a7050" : "#c9a77a"}"/>`;
-  const bushes = mini
-    ? `<g><circle cx="180" cy="73" r="8" fill="${bush}"/>${sway(180, GS_LOOP / 2)}</g>`
-    : `<g><circle cx="44" cy="72" r="10" fill="${bush}"/><circle cx="34" cy="75" r="7" fill="${bush}"/>${sway(40, 0)}</g><g><circle cx="194" cy="73" r="9" fill="${bush}"/>${sway(194, GS_LOOP / 2)}</g>`;
-  return `${stars}${cloud}${mini ? `<g transform="translate(44 0)">${front}</g>` : front}${bushes}`;
+  const door = on
+    ? `<rect x="334" y="28" width="32" height="52" fill="#ffe3a0"/>
+      <path d="M340 80V50h9v30Z" fill="#d9a86a"/>
+      <circle cx="357" cy="44" r="4" fill="#ff8a5c"/>
+      <path d="M351 58h12v3h-12Z" fill="#a87447"/>
+      <path d="M353 61v19M361 61v19" stroke="#a87447" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M334 28L320 33V84L334 80Z" fill="${k("#1f8a5b", "#17684a")}"/>
+      <path d="M331 35L323 38V52L331 50ZM331 56L323 58V74L331 72Z" fill="#000" opacity=".14"/>
+      <circle cx="322.5" cy="56" r="1.5" fill="#ffd166"/>`
+    : `<rect x="334" y="28" width="32" height="52" fill="${k("#1f8a5b", "#17684a")}"/>
+      <rect x="339" y="33" width="9" height="18" fill="#000" rx="1" opacity=".15"/>
+      <rect x="352" y="33" width="9" height="18" fill="#000" rx="1" opacity=".15"/>
+      <rect x="339" y="56" width="9" height="19" fill="#000" rx="1" opacity=".15"/>
+      <rect x="352" y="56" width="9" height="19" fill="#000" rx="1" opacity=".15"/>
+      <circle cx="361" cy="53" r="1.8" fill="#ffd257"/>`;
+  const glow = on
+    ? `<circle cx="376" cy="36" r="13" fill="#ffd25e" opacity=".35">${animate ? `<animate attributeName="opacity" values=".18;.5;.18" dur="${GS_LOOP}s" repeatCount="indefinite"/>` : ""}</circle>`
+    : "";
+  return `${stars}
+    <rect x="262" y="0" width="168" height="80" fill="${k("#f2f6ed", "#405d4e")}"/>
+    <path d="M262 10h168M262 20h168M262 30h168M262 40h168M262 50h168M262 60h168M262 70h168" stroke="${k("#cfdacb", "#2c4236")}" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M306 14L346 0H354L394 14V19H306Z" fill="${k("#2e9e6a", "#1f6b4a")}"/>
+    <rect x="312" y="19" width="5" height="61" fill="${k("#fff", "#a5b5ac")}"/>
+    <rect x="383" y="19" width="5" height="61" fill="${k("#fff", "#a5b5ac")}"/>
+    <rect x="330" y="24" width="40" height="56" fill="${k("#fff", "#a5b5ac")}" rx="1"/>
+    ${door}
+    ${glow}<rect x="373" y="31" width="6" height="9" fill="${on ? "#ffe27a" : k("#dfe5ea", "#8b98a8")}" rx="1" stroke="#33413a"/>
+    <path d="M371.5 31L376 26.5L380.5 31Z" fill="#33413a"/>
+    <rect x="274" y="28" width="24" height="26" fill="${k("#bfe2f7", "#ffd86b")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+    <path d="M286 28V54M274 41H298" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="272" y="55" width="28" height="5" fill="${k("#a87447", "#6b4d35")}"/>
+    <path d="M277 59v-4" stroke="${k("#4d9438", "#3d7a55")}" stroke-width=".8"/>
+    <circle cx="277" cy="54.4" r="1.5" fill="#ff6f91" opacity="${k("1", "0.6")}"/>
+    <circle cx="277" cy="54.4" r=".55" fill="#fff3b0"/>
+    <path d="M283 58v-4" stroke="${k("#4d9438", "#3d7a55")}" stroke-width=".8"/>
+    <circle cx="283" cy="53.4" r="1.5" fill="#ffd166" opacity="${k("1", "0.6")}"/>
+    <circle cx="283" cy="53.4" r=".55" fill="#fff3b0"/>
+    <path d="M289 59v-4" stroke="${k("#4d9438", "#3d7a55")}" stroke-width=".8"/>
+    <circle cx="289" cy="54.4" r="1.5" fill="#b48cff" opacity="${k("1", "0.6")}"/>
+    <circle cx="289" cy="54.4" r=".55" fill="#fff3b0"/>
+    <path d="M295 58v-4" stroke="${k("#4d9438", "#3d7a55")}" stroke-width=".8"/>
+    <circle cx="295" cy="53.4" r="1.5" fill="#ff6f91" opacity="${k("1", "0.6")}"/>
+    <circle cx="295" cy="53.4" r=".55" fill="#fff3b0"/>
+    <rect x="400" y="28" width="22" height="26" fill="${k("#bfe2f7", "#ffd86b")}" rx="0.6" stroke="#fff" stroke-width="1.4"/>
+    <path d="M411 28V54M400 41H422" stroke="#fff" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M262 6Q290 20 312 16" stroke="${k("#7b8f84", "#93a89c")}" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="270" cy="11" r="2" fill="#ffd166"/>
+    <circle cx="282" cy="15" r="2" fill="#ff7a90"/>
+    <circle cx="294" cy="17.5" r="2" fill="#7ad1ff"/>
+    <circle cx="305" cy="18.5" r="2" fill="#ffd166"/>
+    ${on ? `<g><rect x="396" y="60" width="18" height="20" fill="#3f7fd0" rx="2.5"/><path d="M401 60v-7h8v7" stroke="#24384f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M401 62v16M409 62v16" stroke="#2a5fa3" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` : ""}
+    <rect x="326" y="78" width="46" height="3" fill="#8a6038" rx="1"/>
+    <g><g transform="translate(306 80) scale(0.85)"><path d="M0 -10Q-9 -16 -10 -27Q-1 -22 0 -10M0 -10Q9 -15 11 -25Q2 -21 0 -10M0 -10Q-3 -22 1 -33Q5 -22 0 -10M0 -10Q-10 -10 -14 -17Q-5 -18 0 -10M0 -10Q9 -9 14 -15Q6 -17 0 -10" fill="${k("#4aa564", "#2f7a4e")}"/><path d="M0 -10Q-5 -18 -9 -25M0 -10Q5 -17 10 -24M0 -10Q0 -22 1 -31" stroke="${k("#2f8048", "#235e3b")}" stroke-width=".8" fill="none"/><path d="M-7 -11H7L5 0H-5Z" fill="${k("#d0744a", "#8a4a2c")}"/><rect x="-8" y="-13" width="16" height="3.2" rx="1" fill="${k("#e08a5e", "#9b5635")}"/></g>${sway(306, GS_LOOP / 2)}</g>
+    <g><g transform="translate(232 80) scale(1.05)"><ellipse cx="0" cy="0" rx="13" ry="2" fill="#0b2239" opacity=".2"/><path d="M-1.8 0L-1.2 -17H1.2L1.8 0Z" fill="${k("#6e4027", "#4a3020")}"/><g fill="${k("#8cbf34", "#305b3d")}"><circle cx="-8" cy="-22" r="8"/><circle cx="8" cy="-21" r="8.5"/><circle cx="-4" cy="-31" r="9"/><circle cx="6" cy="-32" r="8"/><circle cx="0" cy="-24" r="9"/></g><path d="M0 -14V-28M0 -20L-5 -25M0 -22L5 -27" stroke="${k("#6e4027", "#4a3020")}" stroke-width="1.3" stroke-linecap="round"/><g fill="none" stroke="${k("#d3ea7a", "#5c8f60")}" stroke-width="1.2" stroke-linecap="round" opacity=".8"><path d="M-10 -34a7 7 0 0 1 5 -4.5M3 -38a6 6 0 0 1 6 0M-14 -25a6 6 0 0 1 2 -3"/></g></g>${sway(232, 0)}</g>
+    <g><g transform="translate(252 80) scale(0.8)" fill="${k("#73b22f", "#2b5539")}"><circle cx="-6" cy="-3.5" r="4.5"/><circle cx="0" cy="-6" r="5.5"/><circle cx="6.5" cy="-4" r="5"/><rect x="-10.5" y="-4" width="22" height="4" rx="2"/></g>${sway(252, GS_LOOP / 2)}</g>`;
+};
+
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".banner");
+  const box = banner?.querySelector?.(".room")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
 };
 
 // The status pill's place, decided by measurement after each render and each new width (the same rule on every
@@ -276,7 +325,7 @@ class GuestCard extends RcCard {
   }
 
   // The illustrated header: the badge, the title, `sub` and the pill on the left, the house at the right, a 10 px
-  // garden strip edge to edge. `scene`: the drawing (the mini card draws the door alone).
+  // garden strip edge to edge. `scene`: the drawing.
   _banner(m, sub, scene) {
     const c = this._config;
     const nav = c.navigation_path;
@@ -288,7 +337,7 @@ class GuestCard extends RcCard {
           <div class="badge"><ha-icon icon="mdi:account-heart"></ha-icon></div>
           <div class="tt"><div class="trow"><div class="title">${rcEsc(m.name)}</div><span class="bpill" title="${rcEsc(pill)}" aria-label="${rcEsc(pill)}"><span class="bdot"></span><span class="bpt">${rcEsc(pill)}</span></span></div>${sub}</div>
         </div>
-        <svg class="room" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${scene}</svg>
+        <svg class="room" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${scene}</svg>
         <div class="ground"></div>
       </div>`;
   }
@@ -309,6 +358,7 @@ class GuestCard extends RcCard {
       const banner = row.closest(".banner");
       gsPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
     }
+    fitScene(this.shadowRoot, ".head :is(.title, .subt, .bpill)", 0.55);
   }
 
   // The QR code of the network (8 mask trials), kept per text and size: a re-render (a revealed password, a new state
@@ -397,7 +447,7 @@ class GuestCard extends RcCard {
     const dark = this._dark();
     const night = this._night();
     if (!this._changed([m, dark, night, this._reveal])) return;
-    const scene = gsScene({ night, on: m.on, animate: this._animate(), mini: false });
+    const scene = gsScene({ night, on: m.on, animate: this._animate() });
     const head = c.illustration !== false ? this._banner(m, this._sub(m), scene) : this._classic(m, this._sub(m));
     const mode = m.canToggle
       ? `<div class="actions"><button class="mode${m.on ? "" : " start"}">${rcEsc(this._t(m.on ? "end_mode" : "start_mode"))}</button></div>`
@@ -540,7 +590,7 @@ class GuestCard extends RcCard {
     /* Illustrated header (banner): 90 px, edge to edge, the title on a mint wall, the house at the right, a 10 px garden
        strip at the bottom. The badge's icon is in the state's colour, by day and night. */
     .banner { position: relative; display: flex; height: 90px; margin: -12px -12px 0; overflow: hidden;
-              background: linear-gradient(180deg, #eef9f2 0%, #dcefe4 100%);
+              background: linear-gradient(180deg, #e8f6ee 0%, #cfe9dc 100%);
               --bt: #0d2a45; --bs: #3b5b78; --ic: color-mix(in srgb, var(--c) 85%, #10283f); --sw: min(200px, 56%); }
     .banner.night { background: linear-gradient(180deg, #14231e 0%, #1c302a 100%); --bt: #fff; --bs: rgba(255,255,255,.78); --ic: color-mix(in srgb, var(--c) 72%, #fff); }
     .banner .head { position: relative; z-index: 1; flex: 1; min-width: 0; height: 80px; box-sizing: border-box; padding: 0 calc(var(--sw) + 4px) 0 14px; }
@@ -548,9 +598,11 @@ class GuestCard extends RcCard {
     .banner.night .badge { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
     .banner .title { color: var(--bt); }
     .banner .subt { color: var(--bs); font-size: 13px; }
-    .banner .room { position: absolute; right: 0; bottom: 10px; width: var(--sw); height: calc(80px * var(--sk, 1)); }
-    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(90deg, #8cc49f 0 22px, #9fd0ae 22px 44px); }
-    .banner.night .ground { background: repeating-linear-gradient(90deg, #23483a 0 22px, #2b5545 22px 44px); }
+    /* --sw is the width the text leaves the picture, --sk its scale. */
+    .banner .room { position: absolute; right: 0; bottom: 10px; width: calc(230px * var(--sk, 1)); height: calc(80px * var(--sk, 1)); overflow: hidden;
+                    -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(90deg, #6fbf4b 0 22px, #5fb03e 22px 44px); }
+    .banner.night .ground { background: repeating-linear-gradient(90deg, #2a5f3d 0 22px, #245433 22px 44px); }
     /* The mini card's expand / collapse button: 24 px, frosted, 5 px from the banner's top right corner. */
     .banner .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; width: 24px; height: 24px; margin: 0; color: #33506b;
                     background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
@@ -580,14 +632,15 @@ class GuestCard extends RcCard {
       .trow > .pill { padding: 0; width: 18px; height: 18px; justify-content: center; background: none; }
       .trow > .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
     }
-    /* Narrower cards: the house is drawn smaller (75 %, 62 %, then 50 % of its height, its left part cropped). */
-    @container (max-width: 420px) { .banner { --sw: 150px; --sk: .75; } }
-    @container (max-width: 340px) { .banner { --sw: 112px; --sk: .62; } }
-    @container (max-width: 260px) { .banner { --sw: 70px; --sk: .5; } }
-    /* The mini card: the banner alone, the network as its second line, the door at the right clear of the zoom button. */
+    /* Narrower cards: the house is drawn smaller (75 %, then 55 % of its height). */
+    @container (max-width: 420px) { .banner { --sw: 150px; } }
+    @container (max-width: 340px) { .banner { --sw: 112px; --sk: .75; } }
+    @container (max-width: 260px) { .banner { --sw: 70px; --sk: .55; } }
+    /* The mini card: the banner alone, the network as its second line, the house a little to the right: its door stays clear of the
+       text and of the zoom button. */
     ha-card.bn { padding: 0; }
-    ha-card.bn > .banner { margin: 0; --sw: 72px; --sk: 1; }
-    ha-card.bn > .banner .room { right: 30px; }
+    ha-card.bn > .banner { margin: 0; --sw: 84px; --sk: 1; }
+    ha-card.bn > .banner .room { right: -16px; }
     @container (max-width: 300px) { ha-card.bn > .banner .room { display: none; } ha-card.bn > .banner .head { padding-right: 34px; } }
     .banner .net { all: unset; display: block; min-width: 0; color: var(--bs); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
     .banner .net:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
@@ -636,7 +689,7 @@ const GuestCardEditor = rcEditor({
 rcRegister(GuestCard, GuestCardEditor, "Guest Card", "A guest or babysitter card: the guest Wi-Fi QR code, the door code, the lock and the alarm, the evening and who to call");
 
 // ── Mini card ────────────────────────────────────────────────────────────────
-// Guest mode on two lines: the title and its state, the network (a tap shows its QR code full screen), the door at the
+// Guest mode on two lines: the title and its state, the network (a tap shows its QR code full screen), the house at the
 // right of the banner; the zoom button opens the full card in place.
 class GuestMiniCard extends rcMini(GuestCard, "guest-mini-card") {
   _drawMini(m) {
@@ -650,7 +703,7 @@ class GuestMiniCard extends rcMini(GuestCard, "guest-mini-card") {
         : `<div class="subt">${rcEsc(this._subText(m))}</div>`;
     // `illustration: false`: the full card's classic header, on the card's own padding.
     if (this._config.illustration === false) return this._paint(m, this._classic(m, line), "");
-    const scene = gsScene({ night, on: m.on, animate: this._animate(), mini: true });
+    const scene = gsScene({ night, on: m.on, animate: this._animate() });
     this._paint(m, this._banner(m, line, scene), " bn");
   }
 }
