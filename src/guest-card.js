@@ -458,11 +458,24 @@ class GuestCard extends RcCard {
     this._paint(m, head + body, "");
   }
 
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(className, html) {
+    const card = this.shadowRoot.querySelector("ha-card");
+    if (!card) {
+      this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style><ha-card class="${className}">${html}</ha-card>`;
+      return;
+    }
+    card.className = className;
+    card.innerHTML = html;
+  }
+
   // Writes the card (its <ha-card> class from the state; `cls`: the mini card's), then wires it.
   _paint(m, html, cls) {
     const dark = this._dark();
-    this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
-      <ha-card class="st-${m.state}${dark ? " dk" : ""}${cls}">${html}${m.wifi ? `<dialog class="qrd" aria-label="${rcEsc(this._t("qr_code"))}">${this._qr(m.wifi, 320)}</dialog>` : ""}</ha-card>`;
+    const qr = m.wifi ? `<dialog class="qrd" aria-label="${rcEsc(this._t("qr_code"))}">${this._qr(m.wifi, 320)}</dialog>` : "";
+    this._fill(`st-${m.state}${dark ? " dk" : ""}${cls}`, html + qr);
     const root = this.shadowRoot;
     if (this._config.navigation_path) rcBindNav(root.querySelector(".head"), this._config.navigation_path);
     const dlg = root.querySelector("dialog");
