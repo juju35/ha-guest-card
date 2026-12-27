@@ -7,6 +7,7 @@ import { RC_VERSION } from "./core.js";
 import { rcOutside, rcUnzoom, rcZoomClick, rcZoomIcon, watchOutside } from "./overviews.js";
 import { rcLang, rcMemo, rcT } from "./helpers.js";
 import { RC_ZOOM_STYLES } from "./common-styles.js";
+import { rcIsOwn } from "./in-place-redraw.js";
 
 export const rcMini = (Base, tag) =>
   class extends Base {
@@ -48,11 +49,18 @@ export const rcMini = (Base, tag) =>
     // Zoom button at the end of the header, top right in both views, added once per render. Its click is the
     // overviews' (rcZoomClick): stop the tap on the title (navigation_path), toggle, keep the keyboard focus.
     _addZoom() {
-      const head = this._config.zoom && this.shadowRoot.querySelector(".head");
-      if (!head || head.querySelector(".zoom")) return;
+      const head = this.shadowRoot.querySelector(".head");
+      if (!head) return;
+      const title = this._config.zoom ? this._t(this._zoomed ? "zoom_out" : "zoom_in") : "";
+      // The button of the drawing before is still there (data-rc-own, see rcMorph): changed only with the view.
+      const old = head.querySelector(".zoom");
+      if (old && (!rcIsOwn(old) || old.title === title)) return;
+      old?.remove();
+      if (!title) return;
       const button = document.createElement("button");
       button.className = "zoom";
-      button.title = this._t(this._zoomed ? "zoom_out" : "zoom_in");
+      button.title = title;
+      button.setAttribute?.("data-rc-own", "");
       button.innerHTML = `<ha-icon icon="${rcZoomIcon(this)}"></ha-icon>`;
       button.addEventListener("click", (ev) => rcZoomClick(this, ev));
       head.appendChild(button);

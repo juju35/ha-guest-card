@@ -481,7 +481,7 @@ class GuestCard extends RcCard {
       return;
     }
     card.className = className;
-    card.innerHTML = html;
+    rcMorph(card, html);
   }
 
   // Writes the card (its <ha-card> class from the state; `cls`: the mini card's), then wires it.
@@ -493,18 +493,18 @@ class GuestCard extends RcCard {
     if (this._config.navigation_path) rcBindNav(root.querySelector(".head"), this._config.navigation_path);
     const dlg = root.querySelector("dialog");
     // The QR code opens full screen, centred; a click anywhere on it (or Escape) closes it.
-    for (const b of root.querySelectorAll(".qr")) b.addEventListener("click", () => this._openQr());
+    for (const b of root.querySelectorAll(".qr")) rcOn(b, "click", () => this._openQr());
     if (dlg) {
-      dlg.addEventListener("click", () => dlg.close());
-      dlg.addEventListener("close", () => {
+      rcOn(dlg, "click", () => dlg.close());
+      rcOn(dlg, "close", () => {
         this._qrOpen = false;
       });
       // Redrawn while open (a new state of the lock): open again.
       if (this._qrOpen && !dlg.open) dlg.showModal?.();
     }
-    for (const b of root.querySelectorAll(".eye")) b.addEventListener("click", (ev) => this._toggleSecret(ev, b.dataset.k));
-    for (const t of root.querySelectorAll(".tile[data-id]")) t.addEventListener("click", () => rcMoreInfo(this, t.dataset.id));
-    root.querySelector(".mode")?.addEventListener("click", () => this._toggleMode());
+    for (const b of root.querySelectorAll(".eye")) rcOn(b, "click", (ev) => this._toggleSecret(ev, b.dataset.k));
+    for (const t of root.querySelectorAll(".tile[data-id]")) rcOn(t, "click", () => rcMoreInfo(this, t.dataset.id));
+    rcOn(root.querySelector(".mode"), "click", () => this._toggleMode());
     this._fitPill();
   }
 
